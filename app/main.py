@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from pwdlib import PasswordHash
 from .models import *
-app=FastAPI(title='SmartLib Pro v3')
+app=FastAPI(title='Dr. Hedgewar Library')
 from app.reports.router import router as reports_router
 
 app.include_router(reports_router)
