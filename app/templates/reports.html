@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartLib Reports</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6fc;
+        color: #17264b;
+        font: 15px system-ui;
+      }
+      aside {
+        width: 220px;
+        background: #142044;
+        color: white;
+        padding: 25px;
+        min-height: 100vh;
+      }
+      aside a {
+        display: block;
+        color: #dce4ff;
+        padding: 12px;
+        text-decoration: none;
+      }
+      main {
+        flex: 1;
+        min-width: 0;
+        padding: 28px;
+      }
+      .layout {
+        display: flex;
+      }
+      .hero {
+        background: linear-gradient(120deg, #3730a3, #7469f3);
+        color: white;
+        border-radius: 20px;
+        padding: 25px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #e0e7f3;
+        border-radius: 18px;
+        padding: 20px;
+        margin: 17px 0;
+        box-shadow: 0 8px 25px #182b5709;
+      }
+      .number {
+        font-size: 32px;
+        font-weight: 800;
+      }
+      .muted {
+        color: #70809b;
+      }
+      form,
+      .actions {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+      }
+      input {
+        padding: 11px;
+        border: 1px solid #d5deee;
+        border-radius: 10px;
+      }
+      button,
+      .btn {
+        background: #5046e5;
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 15px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #e1e7f3;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      .bar {
+        height: 12px;
+        border-radius: 10px;
+        background: #e9e7ff;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        background: #5046e5;
+      }
+      @media (max-width: 800px) {
+        aside {
+          display: none;
+        }
+        main {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <h2>📚 SmartLib Pro</h2>
+        <a href="/">Dashboard</a><a href="/books">Books</a
+        ><a href="/members">Members</a><a href="/loans">Circulation</a
+        ><a href="/reservations">Reservations</a><a href="/fines">Fines</a>
+        <a href="/reports">Reports & Analytics</a>
+      </aside>
+      <main>
+        <h1>Reports & Analytics</h1>
+        <div class="hero">
+          <h2>Library insights</h2>
+          <p>
+            Inventory, circulation, overdue loans, collections and popularity.
+          </p>
+        </div>
+        <section class="card">
+          <form method="get">
+            <label
+              >From<input
+                type="date"
+                name="start"
+                value="{{ start }}"
+                required /></label
+            ><label
+              >To<input
+                type="date"
+                name="end"
+                value="{{ end }}"
+                required /></label
+            ><button>Apply</button>
+          </form>
+          <p class="muted">
+            Date range filters issues, returns, collections and popularity.
+            Inventory and outstanding balances are current totals.
+          </p>
+        </section>
+        <div class="grid">
+          {% for label,value in [('Active titles',data.titles),('Physical
+          copies',data.copies),('Available copies',data.available),('Issued
+          copies',data.issued_copies),('Active
+          members',data.active_members),('Active
+          loans',data.active_loans),('Overdue loans',data.overdue),('Waiting
+          reservations',data.waiting_reservations),('Issues in
+          period',data.issued_period),('Returns in
+          period',data.returned_period)] %}
+          <div class="card">
+            <div class="muted">{{ label }}</div>
+            <div class="number">{{ value }}</div>
+          </div>
+          {% endfor %}
+          <div class="card">
+            <div class="muted">Collected in period</div>
+            <div class="number">₹{{ data.collected }}</div>
+          </div>
+          <div class="card">
+            <div class="muted">Outstanding fines</div>
+            <div class="number">₹{{ data.outstanding }}</div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Export CSV</h2>
+          <div class="actions">
+            {% for kind in ['inventory','loans','overdue','popular'] %}<a
+              class="btn"
+              href="/reports/export/{{ kind }}?start={{ start }}&end={{ end }}"
+              >{{ kind|title }} ↓</a
+            >{% endfor %}
+          </div>
+        </div>
+        <div class="card">
+          <h2>Popular books</h2>
+          {% if data.top_books %}{% set peak=data.top_books[0][1] %}{% for
+          title,count in data.top_books %}
+          <p><strong>{{ title }}</strong> · {{ count }} issues</p>
+          <div class="bar">
+            <div class="fill" style="width:{{ (count/peak*100)|round }}%"></div>
+          </div>
+          {% endfor %}{% else %}
+          <p>No issues in selected period.</p>
+          {% endif %}
+        </div>
+        <div class="card scroll">
+          <h2>Overdue loans</h2>
+          <table>
+            <tr>
+              <th>Member</th>
+              <th>Title</th>
+              <th>Barcode</th>
+              <th>Due</th>
+              <th>Days</th>
+            </tr>
+            {% for row in data.overdue_rows %}
+            <tr>
+              <td>{{ row.member }}</td>
+              <td>{{ row.title }}</td>
+              <td>{{ row.barcode }}</td>
+              <td>{{ row.due }}</td>
+              <td>{{ row.days }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5">No overdue loans.</td>
+            </tr>
+            {% endfor %}
+          </table>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
