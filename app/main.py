@@ -1,4 +1,5 @@
 import os,secrets
+from fastapi.staticfiles import StaticFiles # Newly Added
 from datetime import timedelta,timezone
 from decimal import Decimal,InvalidOperation
 from zoneinfo import ZoneInfo
@@ -12,6 +13,12 @@ from sqlalchemy.exc import IntegrityError
 from pwdlib import PasswordHash
 from .models import *
 app=FastAPI(title='Dr. Hedgewar Library')
+# Newly Added
+app.mount(
+    "/static",
+    StaticFiles(directory="app/static"),
+    name="static"
+)
 from app.reports.router import router as reports_router
 
 app.include_router(reports_router)
