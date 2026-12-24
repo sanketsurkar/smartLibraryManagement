@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Dr. Hedgewar Library | Reports</title>
+    <title>Reports &amp; Analytics | Dr Hedgewar Library</title>
     <style>
       * {
         box-sizing: border-box;
@@ -119,24 +119,52 @@
         }
       }
     </style>
-  </head>
-  <body>
+  <link
+    rel="stylesheet"
+    href="/static/css/smartlib-v4.css"
+>
+</head>
+  <body class="reports-page">
     <div class="layout">
       <aside>
-        <h2>📚 SmartLib Pro</h2>
-        <a href="/">Dashboard</a><a href="/books">Books</a
-        ><a href="/members">Members</a><a href="/loans">Circulation</a
-        ><a href="/reservations">Reservations</a><a href="/fines">Fines</a>
-        <a href="/reports">Reports & Analytics</a>
+        <div class="library-brand">
+    <img
+        src="/static/images/library-logo.png"
+        alt="Dr Hedgewar Library logo"
+        class="library-logo"
+    >
+
+    <span>Dr Hedgewar Library</span>
+</div>
+         {% if user %}<a href="/">Dashboard</a><a href="/books">Books</a>{% if
+            user.role!='member' %}<a href="/members">Members</a><a href="/loans">Circulation</a><a
+                href="/reservations">Reservations</a><a href="/fines">Fines</a> <a href="/reports"> Reports &
+                Analytics</a>{% endif %}{% if user.role=='admin' %}<a href="/users">Users</a><a
+                href="/settings">Settings</a><a href="/audit">Audit logs</a>{% endif %}{% endif %}
       </aside>
       <main>
-        <h1>Reports & Analytics</h1>
-        <div class="hero">
-          <h2>Library insights</h2>
-          <p>
-            Inventory, circulation, overdue loans, collections and popularity.
-          </p>
+        <header class="reports-mobile-header">
+
+    <div class="mobile-library-brand">
+
+        <img
+            src="/static/images/library-logo.png"
+            alt="Dr Hedgewar Library logo"
+            class="mobile-library-logo"
+        >
+
+        <div class="mobile-library-text">
+            <strong>Dr Hedgewar Library</strong>
+            <small>Read • Learn • Grow</small>
         </div>
+
+    </div>
+
+    <h1 class="reports-page-title">
+    Reports &amp; Analytics
+</h1>
+</header>
+       
         <section class="card">
           <form method="get">
             <label
@@ -230,5 +258,74 @@
         </div>
       </main>
     </div>
-  </body>
+  
+  <script src="/static/js/smartlib-v4.js"></script>
+{% if user %}
+
+<nav class="bottom" aria-label="Mobile navigation">
+
+    <a href="/">🏠 Home</a>
+    <a href="/books">📚 Books</a>
+
+    {% if user.role != 'member' %}
+        <a href="/loans">🔄 Loans</a>
+        <a href="/members">👥 Members</a>
+    {% endif %}
+
+    <button
+        type="button"
+        class="more-btn"
+        id="mobileMoreButton"
+        aria-label="More options, current section"
+        aria-expanded="false"
+        aria-controls="mobileMoreMenu">
+        ☰ More
+    </button>
+
+</nav>
+
+<div
+    id="mobileMoreMenu"
+    class="mobile-more-menu"
+    aria-label="Additional navigation"
+    hidden>
+
+    <div class="mobile-menu-header">
+        <h3>More Options</h3>
+
+        <button
+            type="button"
+            id="closeMobileMenu"
+            aria-label="Close menu"
+            class="secondary">
+            ✕
+        </button>
+    </div>
+
+    {% if user.role != 'member' %}
+    <a href="/reservations">📖 Reservations</a>
+    <a href="/fines">💰 Fines</a>
+    <a href="/reports">📊 Reports &amp; Analytics</a>
+
+    {% endif %}
+    {% if user.role == 'admin' %}
+        <a href="/users">👤 User Management</a>
+        <a href="/settings">⚙️ Library Settings</a>
+        <a href="/audit">📋 Audit Logs</a>
+    {% endif %}
+
+    <form action="/logout" method="post">
+        <input
+            type="hidden"
+            name="token"
+            value="{{ csrf }}">
+
+        <button type="submit">🚪 Logout</button>
+    </form>
+
+</div>
+
+{% endif %}
+<script src="/static/js/smartlib-v4.js"></script>
+</body>
 </html>
