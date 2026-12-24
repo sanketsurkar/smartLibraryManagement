@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Dr. Hedgewar Library</title>
+    <title>Dr Hedgewar Library</title>
     <style>
         :root {
             --bg: #f4f6fc;
@@ -266,13 +266,72 @@
                 font-weight: 750
             }
         }
+        .more-btn {
+    border: none;
+    background: transparent;
+    color: #5046e5;
+    font-size: 12px;
+    font-weight: 750;
+    padding: 0;
+}
+
+.mobile-more-menu {
+    display: none;
+    position: fixed;
+    bottom: 65px;
+    left: 12px;
+    right: 12px;
+    z-index: 1000;
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.mobile-more-menu.open {
+    display: block;
+}
+
+.mobile-more-menu a {
+    display: block;
+    padding: 13px;
+    text-decoration: none;
+    color: #17264b;
+    border-bottom: 1px solid #e1e7f3;
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (min-width: 821px) {
+    .mobile-more-menu {
+        display: none !important;
+    }
+}
     </style>
+    <link rel="stylesheet" href="/static/css/smartlib-v4.css">
 </head>
 
 <body>
     <div class="layout">
         <aside>
-            <h2>Dr. Hedgewar Library</h2>{% if user %}<a href="/">Dashboard</a><a href="/books">Books</a>{% if
+             <!-- Library Branding -->
+        <div class="library-brand">
+        <img
+            src="/static/images/library-logo.png"
+            alt="Dr Hedgewar Library logo"
+            class="library-logo"
+            >
+            <span>Dr Hedgewar Library</span>
+        </div>
+
+            
+            {% if user %}<a href="/">Dashboard</a><a href="/books">Books</a>{% if
             user.role!='member' %}<a href="/members">Members</a><a href="/loans">Circulation</a><a
                 href="/reservations">Reservations</a><a href="/fines">Fines</a> <a href="/reports"> Reports &
                 Analytics</a>{% endif %}{% if user.role=='admin' %}<a href="/users">Users</a><a
@@ -280,15 +339,28 @@
         </aside>
         <main>
             <header>
-                <div>
-                    <div class="eyebrow">LIBRARY WORKSPACE</div>
-                    <h1>{{ view|replace('_',' ')|title }}</h1>
-                </div>
+                <div class="page-heading">
+
+    <div class="mobile-library-brand">
+        <img
+            src="/static/images/library-logo.png"
+            alt="Dr Hedgewar Library logo"
+            class="mobile-library-logo"
+        >
+
+        <div class="mobile-library-text">
+            <strong>Dr Hedgewar Library</strong>
+            <small>Read • Learn • Grow</small>
+        </div>
+    </div>
+
+    <div class="eyebrow">LIBRARY WORKSPACE</div>
+
+    <h1>{{ view|replace('_',' ')|title }}</h1>
+
+</div>
                 <div class="row"><button class="secondary" type="button"
-                        onclick="document.documentElement.classList.toggle('dark')">◐ Theme</button><button
-                        class="secondary" type="button"
-                        onclick="alert('Close the tab or installed app using your device controls.')">Exit
-                        App</button>{% if user %}<form action="/logout" method="post"><input type="hidden" name="token"
+                        onclick="document.documentElement.classList.toggle('dark')">◐ Theme</button>{% if user %}<form action="/logout" method="post"><input type="hidden" name="token"
                             value="{{ csrf }}"><button>Log out</button></form>{% endif %}</div>
             </header>
             {% if view=='login' %}<div class="card" style="max-width:440px;margin:8vh auto">
@@ -299,18 +371,114 @@
                             required></label><label>Password<input name="password" type="password"
                             required></label><br><button>Sign in</button></form>
             </div>
-            {% elif view=='dashboard' %}<div class="hero">
-                <h2>Manage your library beautifully.</h2>
-                <p>Inventory, borrowing history and smart reservations in one workspace.</p>
+            {% elif view=='dashboard' %}
+           <!-- Premium Dashboard Welcome -->
+
+<section class="v4-welcome">
+
+    <div class="v4-welcome-content">
+
+        <div class="v4-welcome-text">
+        
+
+            <h2>
+                Welcome, {{ user.name }} 👋
+            </h2>
+
+           
+        </div>
+
+        
+
+    </div>
+
+</section>
+
+
+<!-- Dashboard Statistics -->
+
+<section class="v4-dashboard-section">
+
+    <h3>Library Overview</h3>
+
+    <div class="v4-stats-grid">
+
+        {% for k, v in counts.items() %}
+
+        <div class="v4-stat-card">
+
+            <div class="v4-stat-icon">
+                {% if 'book' in k|lower %}
+                    📚
+                {% elif 'cop' in k|lower %}
+                    📖
+                {% elif 'member' in k|lower %}
+                    👥
+                {% elif 'loan' in k|lower %}
+                    🔄
+                {% elif 'reservation' in k|lower %}
+                    🔖
+                {% else %}
+                    📊
+                {% endif %}
             </div>
-            <div class="grid">{% for k,v in counts.items() %}<div class="card">
-                    <div class="eyebrow">{{ k }}</div>
-                    <div class="metric">{{ v }}</div>
-                </div>{% endfor %}</div>
+
+            <div class="v4-stat-value">
+                {{ v }}
+            </div>
+
+            <div class="v4-stat-label">
+                {{ k }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- Quick Actions -->
+
+{% if user.role != 'member' %}
+
+<section class="v4-dashboard-section">
+
+    <h3>Quick Actions</h3>
+
+    <div class="v4-quick-grid">
+
+        <a href="/loans#issue-book" class="v4-quick-action">
+            <span>📗</span>
+            <strong>Issue Book</strong>
+        </a>
+
+        <a href="/loans#active-loans" class="v4-quick-action">
+            <span>📘</span>
+            <strong>Return Book</strong>
+        </a>
+
+        <a href="/books#add-book" class="v4-quick-action">
+            <span>➕</span>
+            <strong>Add Book</strong>
+        </a>
+
+        <a href="/members#register-member" class="v4-quick-action">
+            <span>👤</span>
+            <strong>Register Member</strong>
+        </a>
+
+    </div>
+
+</section>
+
+{% endif %}
             {% elif view=='books' %}<div class="card">
                 <form class="row" method="get"><input name="q" value="{{ q }}"
                         placeholder="Search book titles"><button>Search</button></form>
-            </div>{% if user.role!='member' %}<details class="card">
+            </div>{% if user.role!='member' %}<details class="card" id="add-book">
                 <summary>＋ Add book</summary>
                 <form class="form" method="post"><input type="hidden" name="token" value="{{ csrf }}"><label>Title<input
                             name="title" required></label><label>Author<input name="author"
@@ -344,7 +512,8 @@
                 </form>
             </details>{% if user.role=='admin' %}<form class="card" action="/books/{{ book.id }}/archive" method="post">
                 <input type="hidden" name="token" value="{{ csrf }}"><button class="secondary">{{ 'Restore' if
-                    book.archived else 'Archive' }} book</button></form>{% endif %}{% endif %}<div class="card scroll">
+                    book.archived else 'Archive' }} book</button></form>{% endif %}{% endif %}
+                    <div class="card scroll" id="physical-copies">
                 <h3>Physical copies</h3>
                 <table>
                     <tr>
@@ -420,7 +589,7 @@
                     </tr>{% endfor %}
                 </table>
             </div>
-            {% elif view=='members' %}<details class="card">
+            {% elif view=='members' %}<details class="card" id="register-member">
                 <summary>＋ Register member</summary>
                 <form class="form" method="post"><input type="hidden" name="token" value="{{ csrf }}"><label>Name<input
                             name="name" required></label><label>Member number<input name="number"
@@ -476,7 +645,7 @@
                             type="checkbox" name="active" value="on" {{ 'checked' if x.active else ''
                             }}></label><button>Save</button></form>
             </details>{% endfor %}
-            {% elif view=='loans' %}<details class="card" open>
+            {% elif view=='loans' %}<details class="card" id="issue-book" open>
                 <summary>＋ Issue book</summary>
                 <form class="form" method="post" action="/loans/issue"><input type="hidden" name="token"
                         value="{{ csrf }}"><label>Member<select name="member_id">{% for m in members %}<option
@@ -485,7 +654,7 @@
                                 c.book.title }}</option>{% endfor %}</select></label><label>Issue remark<input
                             name="remark"></label><button>Issue</button></form>
             </details>
-            <div class="card scroll">
+            <div class="card scroll" id="active-loans">
                 <table>
                     <tr>
                         <th>Member</th>
@@ -597,9 +766,80 @@
                 </table>
             </div>{% endif %}
         </main>
-    </div>{% if user %}<nav class="bottom"><a href="/">Home</a><a href="/books">Books</a>{% if user.role!='member' %}<a
-            href="/loans">Loans</a><a href="/reservations">Reserve</a><a href="/members">Members</a>{% endif %}</nav>{%
-    endif %}
+    </div>
+{% if user %}
+
+<nav class="bottom" aria-label="Mobile navigation">
+
+    <a href="/" {% if view=='dashboard' %}aria-current="page"{% endif %}>🏠 Home</a>
+
+    <a href="/books" {% if view in ['books','book','history'] %}aria-current="page"{% endif %}>📚 Books</a>
+
+    {% if user.role != 'member' %}
+        <a href="/loans" {% if view=='loans' %}aria-current="page"{% endif %}>🔄 Loans</a>
+        <a href="/members" {% if view in ['members','member_history'] %}aria-current="page"{% endif %}>👥 Members</a>
+    {% endif %}
+
+    <button
+        type="button"
+        class="more-btn"
+        id="mobileMoreButton"
+        aria-expanded="false"
+        aria-controls="mobileMoreMenu">
+        ☰ More
+    </button>
+
+</nav>
+
+<div
+    id="mobileMoreMenu"
+    class="mobile-more-menu"
+    aria-label="Additional navigation"
+    hidden>
+
+    <div class="mobile-menu-header">
+        <h3>More Options</h3>
+
+        <button
+            type="button"
+            id="closeMobileMenu"
+            aria-label="Close menu"
+            class="secondary"
+            aria-label="Close menu">
+            ✕
+        </button>
+    </div>
+
+    {% if user.role != 'member' %}
+
+        <a href="/reservations">📖 Reservations</a>
+        <a href="/fines">💰 Fines</a>
+        <a href="/reports">📊 Reports &amp; Analytics</a>
+
+    {% endif %}
+
+    {% if user.role == 'admin' %}
+
+        <a href="/users">👤 User Management</a>
+        <a href="/settings">⚙️ Library Settings</a>
+        <a href="/audit">📋 Audit Logs</a>
+
+    {% endif %}
+
+    <form action="/logout" method="post">
+        <input
+            type="hidden"
+            name="token"
+            value="{{ csrf }}">
+
+        <button type="submit">🚪 Logout</button>
+    </form>
+
+</div>
+
+{% endif %}
+
+<script src="/static/js/smartlib-v4.js"></script>
 </body>
 
 </html>
