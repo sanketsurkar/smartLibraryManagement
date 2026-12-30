@@ -1,5 +1,5 @@
 import os,secrets
-from fastapi.staticfiles import StaticFiles # Newly Added
+from fastapi.staticfiles import StaticFiles
 from datetime import timedelta,timezone
 from decimal import Decimal,InvalidOperation
 from zoneinfo import ZoneInfo
@@ -13,7 +13,13 @@ from sqlalchemy.exc import IntegrityError
 from pwdlib import PasswordHash
 from .models import *
 app=FastAPI(title='Dr. Hedgewar Library')
-# Newly Added
+from .rate_limit import rate_limit_middleware
+
+app.middleware("http")(rate_limit_middleware)
+from .password_recovery import router as recovery_router, PasswordRecovery
+from .models import Base, engine
+Base.metadata.create_all(bind=engine, tables=[PasswordRecovery.__table__])
+app.include_router(recovery_router)
 app.mount(
     "/static",
     StaticFiles(directory="app/static"),
@@ -31,6 +37,9 @@ def dbdep():
 def auth(req,db):
  u=db.get(User,req.session.get('uid')) if req.session.get('uid') else None
  if not u or not u.active:raise HTTPException(401,'Login required')
+ from .password_recovery import PasswordRecovery
+ rec=db.get(PasswordRecovery,u.id)
+ if rec and req.session.get('session_version',-1)!=rec.session_version:raise HTTPException(401,'Session expired')
  return u
 def staff(req,db):
  u=auth(req,db)
@@ -90,7 +99,11 @@ def login_page(req:Request,db:Session=Depends(dbdep)):return render(req,db,'logi
 def login(req:Request,email:str=Form(...),password:str=Form(...),token:str=Form(...),db:Session=Depends(dbdep)):
  check(req,token);u=db.scalar(select(User).where(User.email==email.lower().strip()))
  if not u or not u.active or not hasher.verify(password,u.password_hash):return render(req,db,'login',error='Invalid credentials')
- req.session.clear();req.session['uid']=u.id;req.session['csrf']=secrets.token_urlsafe(24);return go('/')
+ req.session.clear();req.session['uid']=u.id;req.session['csrf']=secrets.token_urlsafe(24)
+ from .password_recovery import PasswordRecovery
+ rec=db.get(PasswordRecovery,u.id)
+ req.session['session_version']=rec.session_version if rec else 0
+ return go('/')
 @app.post('/logout')
 def logout(req:Request,token:str=Form(...)):
  check(req,token);req.session.clear();return go('/login')
