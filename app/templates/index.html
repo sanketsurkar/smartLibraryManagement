@@ -371,6 +371,7 @@
                             required></label><label>Password<input name="password" type="password"
                             required></label><br><button>Sign in</button></form>
             </div>
+            <p><a href="/password">Forgot / Change Password?</a></p>
             {% elif view=='dashboard' %}
            <!-- Premium Dashboard Welcome -->
 
@@ -626,7 +627,7 @@
                     </tr>{% endfor %}
                 </table>
             </div>
-            {% elif view=='users' %}<details class="card">
+            {% elif view=='users' %}<p><a class="btn" href="/password/admin">Issue recovery code</a></p><details class="card">
                 <summary>＋ Create user</summary>
                 <form class="form" method="post"><input type="hidden" name="token" value="{{ csrf }}"><label>Name<input
                             name="name" required></label><label>Email<input name="email" type="email"
