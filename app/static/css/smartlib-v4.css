@@ -82,3 +82,161 @@ input,select,textarea { border-color:var(--sl-line); }
 @media (min-width:801px) and (max-width:820px) {
   .reports-page aside { display:none; }
 }
+/* =====================================
+   Dr Hedgewar Library
+   Password Recovery UI Improvements
+   ===================================== */
+
+/* Admin recovery button */
+
+.v4-recovery-action {
+    margin: 16px 0 22px;
+}
+
+.v4-recovery-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 18px;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        120deg,
+        #C44A08,
+        #F97316
+    );
+
+    color: white !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-shadow: 0 5px 14px rgba(196, 74, 8, 0.16);
+}
+
+.v4-recovery-btn:hover {
+    background: #B94708;
+}
+
+/* Login recovery link */
+
+.v4-forgot-password {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.v4-forgot-password a {
+    color: #B94708;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.v4-forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+
+@media (max-width: 820px) {
+
+    .v4-recovery-btn {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    .v4-forgot-password {
+        margin-top: 18px;
+    }
+}
+
+/* Final Password Recovery UI Polish */
+
+/* Issue Recovery Code button */
+a.v4-recovery-btn,
+a.v4-recovery-btn:visited {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        120deg,
+        #C44A08,
+        #F97316
+    ) !important;
+
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+    padding: 14px 20px !important;
+    border-radius: 12px !important;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 6px 16px rgba(196, 74, 8, 0.18);
+}
+
+/* Forgot Password link spacing */
+.v4-forgot-password {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.v4-forgot-password a {
+    display: inline-block;
+    color: #B94708;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.v4-forgot-password a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+    a.v4-recovery-btn {
+        display: flex !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Premium Kesari Recovery Button */
+
+.v4-recovery-action {
+    margin: 16px 0 22px;
+}
+
+.v4-recovery-action a.v4-recovery-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        120deg,
+        #C44A08,
+        #F97316
+    ) !important;
+
+    color: white !important;
+    text-decoration: none !important;
+
+    padding: 14px 20px !important;
+    border-radius: 12px !important;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 820px) {
+    .v4-recovery-action a.v4-recovery-btn {
+        display: flex !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
