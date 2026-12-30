@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.smartlibrarymanagement.twa",
+        "sha256_cert_fingerprints": ["C1:BA:F2:B2:17:36:95:C7:D1:72:02:F7:CD:F7:1C:C3:03:1B:DE:B9:3B:BD:D8:61:BD:E7:50:CC:10:50:8D:CD"]
+      }
+    }]
