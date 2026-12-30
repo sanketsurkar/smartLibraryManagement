@@ -314,7 +314,7 @@
     }
 }
     </style>
-    <link rel="stylesheet" href="/static/css/smartlib-v4.css">
+    <link rel="stylesheet" href="/static/css/smartlib-v4.css?v=5">
 </head>
 
 <body>
@@ -370,8 +370,13 @@
                         value="{{ csrf }}"><label>Email<input name="email" type="email"
                             required></label><label>Password<input name="password" type="password"
                             required></label><br><button>Sign in</button></form>
+<div class="v4-forgot-password">
+    <a href="/password">
+        🔐 Forgot / Change Password?
+    </a>
+</div>
             </div>
-            <p><a href="/password">Forgot / Change Password?</a></p>
+       
             {% elif view=='dashboard' %}
            <!-- Premium Dashboard Welcome -->
 
@@ -627,7 +632,13 @@
                     </tr>{% endfor %}
                 </table>
             </div>
-            {% elif view=='users' %}<p><a class="btn" href="/password/admin">Issue recovery code</a></p><details class="card">
+            {% elif view=='users' %}
+<div class="v4-recovery-action">
+    <a href="/password/admin" class="v4-recovery-btn">
+        🔐 Issue Recovery Code
+    </a>
+</div>
+            <details class="card">
                 <summary>＋ Create user</summary>
                 <form class="form" method="post"><input type="hidden" name="token" value="{{ csrf }}"><label>Name<input
                             name="name" required></label><label>Email<input name="email" type="email"
