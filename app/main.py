@@ -4,7 +4,7 @@ from datetime import timedelta,timezone
 from decimal import Decimal,InvalidOperation
 from zoneinfo import ZoneInfo
 from fastapi import FastAPI,Request,Form,Depends,HTTPException
-from fastapi.responses import RedirectResponse,HTMLResponse
+from fastapi.responses import RedirectResponse,HTMLResponse,FileResponse
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy import select,func
@@ -93,6 +93,14 @@ async def error(req,exc):
  return HTMLResponse('<h2>'+str(exc.status_code)+'</h2><p>'+escape(str(exc.detail))+'</p><a href="/">Back</a>',status_code=exc.status_code)
 @app.get('/health')
 def health():return {'status':'ok'}
+
+@app.get("/.well-known/assetlinks.json")
+def android_asset_links():
+    return FileResponse(
+        "app/static/.well-known/assetlinks.json",
+        media_type="application/json"
+    )
+
 @app.get('/login')
 def login_page(req:Request,db:Session=Depends(dbdep)):return render(req,db,'login')
 @app.post('/login')
